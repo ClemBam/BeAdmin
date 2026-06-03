@@ -1,0 +1,129 @@
+{
+  "slug": "variables-env",
+  "title": "Variables d'environnement",
+  "description": "Comprendre et manipuler les variables d'environnement Linux",
+  "category": "linux",
+  "difficulty": "intermédiaire",
+  "duration": 6,
+  "linkedFiche": "variables-env",
+  "questions": [
+    {
+      "id": 1,
+      "type": "qcm",
+      "question": "Quelle commande affiche toutes les variables d'environnement actuelles ?",
+      "options": [
+        "vars",
+        "env",
+        "set -a",
+        "printpath"
+      ],
+      "answer": 1,
+      "explanation": "'env' (ou 'printenv') affiche toutes les variables d'environnement. 'set' affiche aussi les variables shell locales en plus des variables d'env."
+    },
+    {
+      "id": 2,
+      "type": "qcm",
+      "question": "Quelle variable contient les chemins de recherche des exécutables ?",
+      "options": [
+        "$HOME",
+        "$SHELL",
+        "$PATH",
+        "$PWD"
+      ],
+      "answer": 2,
+      "explanation": "$PATH est une liste de dossiers séparés par ':'. Quand tu tapes une commande, le shell la cherche dans chaque dossier de $PATH dans l'ordre."
+    },
+    {
+      "id": 3,
+      "type": "qcm",
+      "question": "Comment exporter une variable pour qu'elle soit accessible aux sous-processus ?",
+      "options": [
+        "set MA_VAR=valeur",
+        "MA_VAR=valeur",
+        "export MA_VAR=valeur",
+        "global MA_VAR=valeur"
+      ],
+      "answer": 2,
+      "explanation": "Sans 'export', la variable est locale au shell courant. 'export' la rend disponible aux processus enfants (sous-shells, scripts lancés...)."
+    },
+    {
+      "id": 4,
+      "type": "qcm",
+      "question": "Dans quel fichier ajouter un export pour qu'il soit permanent pour l'utilisateur courant ?",
+      "options": [
+        "/etc/environment",
+        "/etc/profile",
+        "~/.bashrc",
+        "~/.bash_history"
+      ],
+      "answer": 2,
+      "explanation": "~/.bashrc est chargé à chaque ouverture de shell interactif. ~/.bash_profile pour les shells de login. /etc/environment pour tous les utilisateurs."
+    },
+    {
+      "id": 5,
+      "type": "qcm",
+      "question": "Que fait 'source ~/.bashrc' ?",
+      "options": [
+        "Redémarre le terminal",
+        "Recharge le fichier .bashrc dans le shell courant",
+        "Affiche le contenu de .bashrc",
+        "Sauvegarde les variables actuelles"
+      ],
+      "answer": 1,
+      "explanation": "'source' (ou '.') exécute le fichier dans le shell courant. Nécessaire après avoir modifié .bashrc pour appliquer les changements sans rouvrir le terminal."
+    },
+    {
+      "id": 6,
+      "type": "qcm",
+      "question": "Quelle syntaxe utilise une valeur par défaut si la variable n'est pas définie ?",
+      "options": [
+        "${VAR|default}",
+        "${VAR:-default}",
+        "${VAR??default}",
+        "${VAR=default}"
+      ],
+      "answer": 1,
+      "explanation": "${VAR:-valeur_par_defaut} retourne la valeur par défaut si VAR est non définie ou vide. Très utile dans les scripts pour éviter les erreurs."
+    },
+    {
+      "id": 7,
+      "type": "vrai_faux",
+      "question": "Il est recommandé de committer un fichier .env contenant des mots de passe sur Git.",
+      "answer": false,
+      "explanation": "Absolument pas ! Le .env contient des secrets. Il doit être dans .gitignore. On committe uniquement un .env.example avec des valeurs fictives."
+    },
+    {
+      "id": 8,
+      "type": "qcm",
+      "question": "Comment ajouter /opt/monapp/bin au PATH de façon permanente ?",
+      "options": [
+        "PATH=/opt/monapp/bin",
+        "echo 'export PATH=\"$PATH:/opt/monapp/bin\"' >> ~/.bashrc",
+        "addpath /opt/monapp/bin",
+        "set PATH $PATH /opt/monapp/bin"
+      ],
+      "answer": 1,
+      "explanation": "On ajoute à $PATH avec $PATH: pour conserver les chemins existants. Sans ça, on écraserait tout le PATH et plus aucune commande système ne fonctionnerait !"
+    },
+    {
+      "id": 9,
+      "type": "qcm",
+      "question": "Quelle variable contient le nom du shell utilisé ?",
+      "options": [
+        "$TERMINAL",
+        "$SHELL",
+        "$BASH",
+        "$SH"
+      ],
+      "answer": 1,
+      "explanation": "$SHELL contient le chemin vers le shell par défaut de l'utilisateur (ex: /bin/bash). $BASH_VERSION donne la version de Bash."
+    },
+    {
+      "id": 10,
+      "type": "vrai_faux",
+      "question": "Les variables d'environnement sont sensibles à la casse sous Linux.",
+      "answer": true,
+      "explanation": "Exact ! PATH, path et Path sont 3 variables différentes sous Linux. Par convention, les variables d'environnement système sont en MAJUSCULES."
+    }
+  ]
+}

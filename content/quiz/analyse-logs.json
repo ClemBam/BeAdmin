@@ -1,0 +1,135 @@
+{
+  "slug": "analyse-logs",
+  "title": "Analyse des logs Linux",
+  "description": "Lire, filtrer et analyser les journaux système",
+  "category": "linux",
+  "difficulty": "intermédiaire",
+  "duration": 7,
+  "linkedFiche": "analyse-logs",
+  "questions": [
+    {
+      "id": 1,
+      "type": "qcm",
+      "question": "Quel fichier contient les logs d'authentification sur Debian/Ubuntu ?",
+      "options": [
+        "/var/log/syslog",
+        "/var/log/auth.log",
+        "/var/log/secure",
+        "/var/log/login.log"
+      ],
+      "answer": 1,
+      "explanation": "/var/log/auth.log contient les logs SSH, sudo, PAM. Sur RedHat/CentOS c'est /var/log/secure. Indispensable pour détecter les intrusions."
+    },
+    {
+      "id": 2,
+      "type": "qcm",
+      "question": "Quelle commande suit un fichier log en temps réel ?",
+      "options": [
+        "cat -f /var/log/syslog",
+        "tail -f /var/log/syslog",
+        "watch /var/log/syslog",
+        "log -f /var/log/syslog"
+      ],
+      "answer": 1,
+      "explanation": "tail -f (follow) affiche les dernières lignes et continue d'afficher les nouvelles entrées en temps réel. Incontournable pour le débogage."
+    },
+    {
+      "id": 3,
+      "type": "qcm",
+      "question": "Quelle commande affiche les logs d'un service systemd en temps réel ?",
+      "options": [
+        "systemctl logs -f nginx",
+        "journalctl -fu nginx",
+        "tail -f /var/log/nginx",
+        "service nginx logs"
+      ],
+      "answer": 1,
+      "explanation": "journalctl -f (follow) -u (unit) nginx suit les logs du service nginx en temps réel via journald. Plus puissant que tail car centralisé."
+    },
+    {
+      "id": 4,
+      "type": "qcm",
+      "question": "Comment filtrer les logs depuis une heure précise avec journalctl ?",
+      "options": [
+        "journalctl -from '2026-05-29 10:00'",
+        "journalctl --since '2026-05-29 10:00'",
+        "journalctl -t '2026-05-29 10:00'",
+        "journalctl --after '2026-05-29 10:00'"
+      ],
+      "answer": 1,
+      "explanation": "--since (et --until) permettent de filtrer par plage temporelle. Ex: journalctl --since '1 hour ago' pour les logs de la dernière heure."
+    },
+    {
+      "id": 5,
+      "type": "qcm",
+      "question": "Que fait 'grep -c ERROR /var/log/app.log' ?",
+      "options": [
+        "Colorise les lignes avec ERROR",
+        "Compte le nombre de lignes contenant ERROR",
+        "Supprime les lignes avec ERROR",
+        "Affiche le contexte autour de ERROR"
+      ],
+      "answer": 1,
+      "explanation": "-c (count) affiche uniquement le nombre de lignes correspondantes, pas les lignes elles-mêmes. Utile pour des métriques rapides."
+    },
+    {
+      "id": 6,
+      "type": "qcm",
+      "question": "Quel outil gère la rotation automatique des logs ?",
+      "options": [
+        "logrotated",
+        "logrotate",
+        "journald",
+        "syslogd"
+      ],
+      "answer": 1,
+      "explanation": "logrotate compresse, archive et supprime les vieux logs selon la config dans /etc/logrotate.conf et /etc/logrotate.d/. Évite de saturer le disque."
+    },
+    {
+      "id": 7,
+      "type": "vrai_faux",
+      "question": "journalctl -p err affiche uniquement les logs de niveau erreur et supérieur.",
+      "answer": true,
+      "explanation": "Exact ! -p (priority) filtre par niveau : emerg, alert, crit, err, warning, notice, info, debug. -p err affiche err, crit, alert et emerg."
+    },
+    {
+      "id": 8,
+      "type": "qcm",
+      "question": "Quelle commande grep affiche 3 lignes de contexte après chaque correspondance ?",
+      "options": [
+        "grep -b 3",
+        "grep -A 3",
+        "grep -C 3",
+        "grep -n 3"
+      ],
+      "answer": 1,
+      "explanation": "-A n (After) affiche n lignes après. -B n (Before) avant. -C n (Context) les deux. Très utile pour voir ce qui suit une erreur."
+    },
+    {
+      "id": 9,
+      "type": "qcm",
+      "question": "Dans /etc/logrotate.d/, que fait la directive 'weekly' ?",
+      "options": [
+        "Compresse les logs chaque semaine",
+        "Effectue la rotation des logs chaque semaine",
+        "Sauvegarde les logs chaque semaine",
+        "Envoie les logs par email chaque semaine"
+      ],
+      "answer": 1,
+      "explanation": "'weekly' déclenche la rotation chaque semaine. D'autres options : daily, monthly. La rotation archive l'ancien log et en crée un nouveau vide."
+    },
+    {
+      "id": 10,
+      "type": "qcm",
+      "question": "Que contient /var/log/syslog ?",
+      "options": [
+        "Uniquement les erreurs critiques",
+        "Les logs d'authentification uniquement",
+        "Les messages système généraux de la plupart des services",
+        "Les logs du kernel uniquement"
+      ],
+      "answer": 2,
+      "explanation": "/var/log/syslog centralise les messages de la plupart des services système. /var/log/kern.log est dédié au kernel, /var/log/auth.log à l'authentification."
+    }
+  ]
+}

@@ -1,0 +1,129 @@
+{
+  "slug": "lvm-disques",
+  "title": "Gestion des disques avec LVM",
+  "description": "Physical Volumes, Volume Groups, Logical Volumes et snapshots",
+  "category": "linux",
+  "difficulty": "intermédiaire",
+  "duration": 8,
+  "linkedFiche": "lvm-disques",
+  "questions": [
+    {
+      "id": 1,
+      "type": "qcm",
+      "question": "Quelle est l'ordre correct des couches LVM ?",
+      "options": [
+        "LV → VG → PV → Disque physique",
+        "Disque physique → PV → VG → LV",
+        "PV → LV → VG → Disque physique",
+        "VG → PV → LV → Disque physique"
+      ],
+      "answer": 1,
+      "explanation": "L'ordre est : Disque physique → Physical Volume (PV) → Volume Group (VG) → Logical Volume (LV). Le LV est ce qu'on formate et monte."
+    },
+    {
+      "id": 2,
+      "type": "qcm",
+      "question": "Quelle commande initialise un disque comme Physical Volume ?",
+      "options": [
+        "vgcreate /dev/sdb",
+        "pvcreate /dev/sdb",
+        "lvcreate /dev/sdb",
+        "mkpv /dev/sdb"
+      ],
+      "answer": 1,
+      "explanation": "pvcreate prépare le disque pour LVM en écrivant les métadonnées LVM. C'est la première étape avant de l'ajouter à un Volume Group."
+    },
+    {
+      "id": 3,
+      "type": "qcm",
+      "question": "Quelle commande crée un Volume Group nommé 'vg_data' ?",
+      "options": [
+        "lvcreate -n vg_data /dev/sdb",
+        "vgcreate vg_data /dev/sdb",
+        "pvcreate vg_data /dev/sdb",
+        "mkgroup vg_data /dev/sdb"
+      ],
+      "answer": 1,
+      "explanation": "vgcreate crée un Volume Group et y ajoute un ou plusieurs Physical Volumes. Ex: vgcreate vg_data /dev/sdb /dev/sdc"
+    },
+    {
+      "id": 4,
+      "type": "qcm",
+      "question": "Comment créer un Logical Volume de 10G nommé 'lv_web' ?",
+      "options": [
+        "lvcreate -L 10G -n lv_web vg_data",
+        "vgcreate -L 10G lv_web vg_data",
+        "lvcreate --size 10 lv_web",
+        "mkvolume 10G lv_web vg_data"
+      ],
+      "answer": 0,
+      "explanation": "lvcreate -L 10G (taille) -n lv_web (nom) vg_data (dans ce VG). Le LV sera disponible dans /dev/vg_data/lv_web."
+    },
+    {
+      "id": 5,
+      "type": "qcm",
+      "question": "Quelle commande affiche les informations sur les Logical Volumes ?",
+      "options": [
+        "pvdisplay",
+        "vgdisplay",
+        "lvdisplay",
+        "lsblk -lvm"
+      ],
+      "answer": 2,
+      "explanation": "lvdisplay affiche les détails des LV (taille, chemin, VG parent...). pvdisplay pour les PV, vgdisplay pour les VG."
+    },
+    {
+      "id": 6,
+      "type": "qcm",
+      "question": "Comment étendre un LV de 5G supplémentaires ?",
+      "options": [
+        "lvresize -L +5G /dev/vg_data/lv_web",
+        "lvextend -L +5G /dev/vg_data/lv_web",
+        "vgextend +5G /dev/vg_data/lv_web",
+        "resize-lv 5G lv_web"
+      ],
+      "answer": 1,
+      "explanation": "lvextend -L +5G augmente la taille du LV. Ensuite il faut aussi redimensionner le système de fichiers avec resize2fs (ext4) ou xfs_growfs (XFS)."
+    },
+    {
+      "id": 7,
+      "type": "vrai_faux",
+      "question": "Après avoir étendu un LV, le système de fichiers est automatiquement redimensionné.",
+      "answer": false,
+      "explanation": "Faux ! Étendre le LV ne suffit pas. Il faut ensuite redimensionner le système de fichiers : resize2fs /dev/vg/lv (ext4) ou xfs_growfs /point/montage (XFS)."
+    },
+    {
+      "id": 8,
+      "type": "qcm",
+      "question": "Que permet un snapshot LVM ?",
+      "options": [
+        "Copier un LV vers un autre disque",
+        "Faire une sauvegarde instantanée cohérente d'un LV",
+        "Chiffrer un volume",
+        "Compresser les données"
+      ],
+      "answer": 1,
+      "explanation": "Un snapshot capture l'état du LV à un instant T. Très utile avant une mise à jour risquée : si ça échoue, on restaure le snapshot en secondes."
+    },
+    {
+      "id": 9,
+      "type": "qcm",
+      "question": "Quelle commande ajoute un nouveau disque à un Volume Group existant ?",
+      "options": [
+        "vgadd vg_data /dev/sdc",
+        "vgextend vg_data /dev/sdc",
+        "pvadd /dev/sdc vg_data",
+        "lvextend vg_data /dev/sdc"
+      ],
+      "answer": 1,
+      "explanation": "vgextend ajoute un PV à un VG existant, augmentant ainsi l'espace disponible. Il faut d'abord avoir fait pvcreate sur /dev/sdc."
+    },
+    {
+      "id": 10,
+      "type": "vrai_faux",
+      "question": "LVM permet de redimensionner les volumes à chaud, sans démonter le système de fichiers.",
+      "answer": true,
+      "explanation": "Exact ! C'est l'un des grands avantages de LVM. On peut étendre un LV et son filesystem en ligne sur ext4/XFS sans interrompre le service."
+    }
+  ]
+}

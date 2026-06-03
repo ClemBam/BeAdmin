@@ -1,0 +1,29 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Progress {
+  id        String   @id @default(cuid())
+  slug      String
+  type      String   // "fiche" | "lab"
+  status    String   @default("non_commencé")
+  notes     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([slug, type])
+}
+
+model Bookmark {
+  id        String   @id @default(cuid())
+  slug      String
+  type      String   // "fiche" | "lab"
+  createdAt DateTime @default(now())
+
+  @@unique([slug, type])
+}

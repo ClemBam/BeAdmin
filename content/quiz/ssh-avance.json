@@ -1,0 +1,129 @@
+{
+  "slug": "ssh-avance",
+  "title": "SSH Avancé",
+  "description": "Clés SSH, tunnels, configuration et sécurisation",
+  "category": "linux",
+  "difficulty": "intermédiaire",
+  "duration": 8,
+  "linkedFiche": "ssh-avance",
+  "questions": [
+    {
+      "id": 1,
+      "type": "qcm",
+      "question": "Quelle commande génère une paire de clés SSH Ed25519 ?",
+      "options": [
+        "ssh-keygen -t rsa",
+        "ssh-keygen -t ed25519",
+        "ssh-create-key ed25519",
+        "openssl genrsa"
+      ],
+      "answer": 1,
+      "explanation": "ssh-keygen -t ed25519 génère une paire de clés Ed25519, plus moderne et sécurisée que RSA. La clé privée va dans ~/.ssh/id_ed25519."
+    },
+    {
+      "id": 2,
+      "type": "qcm",
+      "question": "Où est stockée la clé publique SSH sur le serveur distant ?",
+      "options": [
+        "~/.ssh/id_rsa.pub",
+        "~/.ssh/known_hosts",
+        "~/.ssh/authorized_keys",
+        "/etc/ssh/keys"
+      ],
+      "answer": 2,
+      "explanation": "~/.ssh/authorized_keys contient les clés publiques autorisées à se connecter. Chaque ligne = une clé publique."
+    },
+    {
+      "id": 3,
+      "type": "qcm",
+      "question": "Quelle commande copie automatiquement la clé publique sur un serveur ?",
+      "options": [
+        "ssh-copy",
+        "scp ~/.ssh/id.pub",
+        "ssh-copy-id user@serveur",
+        "ssh --send-key"
+      ],
+      "answer": 2,
+      "explanation": "ssh-copy-id est l'outil dédié. Il copie la clé dans ~/.ssh/authorized_keys du serveur distant en une seule commande."
+    },
+    {
+      "id": 4,
+      "type": "vrai_faux",
+      "question": "Il est recommandé de désactiver l'authentification par mot de passe SSH en production.",
+      "answer": true,
+      "explanation": "Exact ! Avec les clés SSH activées, on désactive PasswordAuthentication dans /etc/ssh/sshd_config pour forcer l'usage des clés, bien plus sécurisé."
+    },
+    {
+      "id": 5,
+      "type": "qcm",
+      "question": "Quel fichier de configuration SSH côté client permet de définir des alias de connexion ?",
+      "options": [
+        "/etc/ssh/sshd_config",
+        "~/.ssh/config",
+        "~/.ssh/known_hosts",
+        "/etc/hosts"
+      ],
+      "answer": 1,
+      "explanation": "~/.ssh/config permet de définir des blocs Host avec des paramètres (HostName, User, Port, IdentityFile...) pour simplifier les connexions."
+    },
+    {
+      "id": 6,
+      "type": "qcm",
+      "question": "Que fait 'ssh -L 8080:localhost:80 user@serveur' ?",
+      "options": [
+        "Ouvre le port 80 sur le serveur",
+        "Crée un tunnel local : port 8080 local redirigé vers port 80 du serveur",
+        "Copie des fichiers",
+        "Surveille le port 80"
+      ],
+      "answer": 1,
+      "explanation": "-L crée un tunnel local. Le port 8080 de ta machine est redirigé vers le port 80 du serveur distant via SSH. Utile pour accéder à des services internes."
+    },
+    {
+      "id": 7,
+      "type": "qcm",
+      "question": "Quelle commande synchronise un dossier local vers un serveur distant ?",
+      "options": [
+        "scp -r /local user@srv:/remote",
+        "rsync -avz /local/ user@srv:/remote/",
+        "ssh --sync /local user@srv",
+        "cp -r /local user@srv:/remote"
+      ],
+      "answer": 1,
+      "explanation": "rsync -avz synchronise en ne transférant que les différences. -a préserve les permissions, -v verbose, -z compresse. Bien plus efficace que scp pour la synchro."
+    },
+    {
+      "id": 8,
+      "type": "qcm",
+      "question": "Dans /etc/ssh/sshd_config, que permet 'PermitRootLogin no' ?",
+      "options": [
+        "Désactiver SSH",
+        "Interdire la connexion directe en root via SSH",
+        "Bloquer tous les utilisateurs sauf root",
+        "Désactiver les mots de passe"
+      ],
+      "answer": 1,
+      "explanation": "PermitRootLogin no interdit de se connecter directement en root via SSH. On se connecte avec un utilisateur normal puis on utilise sudo, bien plus sécurisé."
+    },
+    {
+      "id": 9,
+      "type": "vrai_faux",
+      "question": "~/.ssh/known_hosts stocke les empreintes des serveurs connus pour détecter les attaques MITM.",
+      "answer": true,
+      "explanation": "Exact ! known_hosts mémorise la clé publique des serveurs. Si elle change à la prochaine connexion, SSH alerte d'une possible attaque man-in-the-middle."
+    },
+    {
+      "id": 10,
+      "type": "qcm",
+      "question": "Quel port SSH est recommandé de changer pour réduire les attaques automatisées ?",
+      "options": [
+        "Le changer de 22 vers un port non standard",
+        "Le laisser sur 22",
+        "Utiliser le port 80",
+        "Utiliser le port 443"
+      ],
+      "answer": 0,
+      "explanation": "Changer le port SSH (ex: 2222, 2202...) réduit drastiquement les tentatives de brute force automatisées qui ciblent le port 22 par défaut."
+    }
+  ]
+}

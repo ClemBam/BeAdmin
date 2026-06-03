@@ -1,0 +1,129 @@
+{
+  "slug": "nginx-config",
+  "title": "Configuration Nginx",
+  "description": "Virtual hosts, proxy inverse et HTTPS avec Nginx",
+  "category": "linux",
+  "difficulty": "intermédiaire",
+  "duration": 8,
+  "linkedFiche": "nginx-config",
+  "questions": [
+    {
+      "id": 1,
+      "type": "qcm",
+      "question": "Où se trouve le dossier de configuration des virtual hosts Nginx sur Debian/Ubuntu ?",
+      "options": [
+        "/etc/nginx/vhosts/",
+        "/etc/nginx/sites-available/",
+        "/var/nginx/sites/",
+        "/usr/nginx/conf/"
+      ],
+      "answer": 1,
+      "explanation": "/etc/nginx/sites-available/ contient les configurations disponibles. On active un site avec un lien symbolique vers sites-enabled/."
+    },
+    {
+      "id": 2,
+      "type": "qcm",
+      "question": "Quelle commande vérifie la syntaxe de la configuration Nginx ?",
+      "options": [
+        "nginx --check",
+        "nginx -t",
+        "nginx -v",
+        "systemctl check nginx"
+      ],
+      "answer": 1,
+      "explanation": "'nginx -t' (test) vérifie la syntaxe sans redémarrer le service. Toujours faire ça avant un reload en production !"
+    },
+    {
+      "id": 3,
+      "type": "qcm",
+      "question": "Que fait la directive 'proxy_pass http://localhost:3000' ?",
+      "options": [
+        "Redirige vers un autre domaine",
+        "Transfère les requêtes vers une application locale sur le port 3000",
+        "Ouvre le port 3000",
+        "Bloque le port 3000"
+      ],
+      "answer": 1,
+      "explanation": "proxy_pass configure Nginx comme proxy inverse. Il reçoit la requête et la transmet à l'application backend (ici sur le port 3000)."
+    },
+    {
+      "id": 4,
+      "type": "qcm",
+      "question": "Quelle commande recharge la configuration Nginx sans coupure de service ?",
+      "options": [
+        "systemctl restart nginx",
+        "systemctl reload nginx",
+        "nginx -r",
+        "service nginx reconf"
+      ],
+      "answer": 1,
+      "explanation": "reload applique la nouvelle configuration sans interrompre les connexions actives. restart coupe tout puis redémarre, ce qui cause une micro-coupure."
+    },
+    {
+      "id": 5,
+      "type": "vrai_faux",
+      "question": "Certbot peut automatiquement configurer HTTPS et renouveler les certificats Let's Encrypt.",
+      "answer": true,
+      "explanation": "Exact ! certbot --nginx configure automatiquement HTTPS dans la config Nginx et installe un timer systemd pour renouveler le certificat avant expiration."
+    },
+    {
+      "id": 6,
+      "type": "qcm",
+      "question": "Que fait 'return 301 https://$host$request_uri' dans un bloc server ?",
+      "options": [
+        "Affiche une erreur 301",
+        "Redirige définitivement HTTP vers HTTPS",
+        "Bloque le trafic HTTP",
+        "Configure le port 301"
+      ],
+      "answer": 1,
+      "explanation": "301 est une redirection permanente. Ce bloc écoute sur le port 80 (HTTP) et redirige tout vers HTTPS. Les navigateurs mémorisent cette redirection."
+    },
+    {
+      "id": 7,
+      "type": "qcm",
+      "question": "Comment activer un virtual host dans Nginx (Debian/Ubuntu) ?",
+      "options": [
+        "nginx --enable monsite",
+        "cp /etc/nginx/sites-available/monsite /etc/nginx/sites-enabled/",
+        "ln -s /etc/nginx/sites-available/monsite /etc/nginx/sites-enabled/",
+        "systemctl enable nginx monsite"
+      ],
+      "answer": 2,
+      "explanation": "On crée un lien symbolique avec ln -s depuis sites-available vers sites-enabled. Ainsi on peut désactiver un site en supprimant juste le lien."
+    },
+    {
+      "id": 8,
+      "type": "qcm",
+      "question": "Où se trouvent les logs d'accès Nginx par défaut ?",
+      "options": [
+        "/var/log/nginx/access.log",
+        "/etc/nginx/logs/access.log",
+        "/tmp/nginx/access.log",
+        "/usr/log/nginx/access.log"
+      ],
+      "answer": 0,
+      "explanation": "/var/log/nginx/ contient access.log (toutes les requêtes) et error.log (les erreurs). On peut personnaliser l'emplacement avec access_log dans la config."
+    },
+    {
+      "id": 9,
+      "type": "vrai_faux",
+      "question": "Nginx peut servir de load balancer en plus de proxy inverse.",
+      "answer": true,
+      "explanation": "Exact ! Avec le bloc upstream, Nginx peut répartir la charge entre plusieurs serveurs backend selon différents algorithmes (round-robin, least_conn...)."
+    },
+    {
+      "id": 10,
+      "type": "qcm",
+      "question": "Quelle directive définit le dossier racine des fichiers web dans Nginx ?",
+      "options": [
+        "source",
+        "www_root",
+        "root",
+        "docroot"
+      ],
+      "answer": 2,
+      "explanation": "La directive 'root' indique le dossier où Nginx cherche les fichiers statiques. Ex: root /var/www/monsite;"
+    }
+  ]
+}

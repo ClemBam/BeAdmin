@@ -1,0 +1,129 @@
+{
+  "slug": "bash-scripting",
+  "title": "Scripting Bash",
+  "description": "Teste tes connaissances sur l'écriture de scripts shell",
+  "category": "linux",
+  "difficulty": "intermédiaire",
+  "duration": 8,
+  "linkedFiche": "bash-scripting",
+  "questions": [
+    {
+      "id": 1,
+      "type": "qcm",
+      "question": "Que signifie la ligne #!/bin/bash en début de script ?",
+      "options": [
+        "Un commentaire",
+        "Le shebang, qui indique l'interpréteur à utiliser",
+        "Le nom du script",
+        "Une directive de sécurité"
+      ],
+      "answer": 1,
+      "explanation": "Le shebang (#!/bin/bash) indique au système quel interpréteur utiliser pour exécuter le script. Sans lui, le shell ne saurait pas comment interpréter le fichier."
+    },
+    {
+      "id": 2,
+      "type": "qcm",
+      "question": "Quelle variable contient le code retour de la dernière commande exécutée ?",
+      "options": [
+        "$0",
+        "$#",
+        "$?",
+        "$$"
+      ],
+      "answer": 2,
+      "explanation": "$? contient le code de retour de la dernière commande. 0 signifie succès, toute autre valeur indique une erreur."
+    },
+    {
+      "id": 3,
+      "type": "qcm",
+      "question": "Comment rendre un script exécutable ?",
+      "options": [
+        "chmod +x script.sh",
+        "exec script.sh",
+        "run script.sh",
+        "chmod 777 script.sh"
+      ],
+      "answer": 0,
+      "explanation": "chmod +x ajoute le droit d'exécution au fichier. C'est la méthode standard et recommandée."
+    },
+    {
+      "id": 4,
+      "type": "qcm",
+      "question": "Quelle variable contient le nombre d'arguments passés au script ?",
+      "options": [
+        "$0",
+        "$1",
+        "$#",
+        "$@"
+      ],
+      "answer": 2,
+      "explanation": "$# contient le nombre d'arguments. $0 est le nom du script, $1 le premier argument, $@ tous les arguments."
+    },
+    {
+      "id": 5,
+      "type": "qcm",
+      "question": "Quelle syntaxe est correcte pour une boucle for ?",
+      "options": [
+        "for (i=0; i<5; i++)",
+        "for fichier in *.log; do ... done",
+        "foreach fichier in *.log",
+        "loop fichier in *.log; do ... end"
+      ],
+      "answer": 1,
+      "explanation": "La syntaxe Bash pour for est : 'for variable in liste; do ... done'. C'est différent du C ou Python."
+    },
+    {
+      "id": 6,
+      "type": "vrai_faux",
+      "question": "La commande 'source script.sh' exécute le script dans un sous-shell.",
+      "answer": false,
+      "explanation": "Faux. 'source' (ou '.') exécute le script dans le shell courant, ce qui permet de modifier les variables de l'environnement actuel."
+    },
+    {
+      "id": 7,
+      "type": "qcm",
+      "question": "Quel opérateur vérifie si un fichier existe dans une condition ?",
+      "options": [
+        "-z",
+        "-d",
+        "-f",
+        "-eq"
+      ],
+      "answer": 2,
+      "explanation": "-f vérifie si un fichier régulier existe. -d vérifie pour un dossier, -z si une chaîne est vide, -eq compare des nombres."
+    },
+    {
+      "id": 8,
+      "type": "vrai_faux",
+      "question": "$(date +%Y-%m-%d) permet d'injecter le résultat d'une commande dans une variable.",
+      "answer": true,
+      "explanation": "Exact ! La syntaxe $(...) est la substitution de commande. Elle exécute la commande et insère son résultat."
+    },
+    {
+      "id": 9,
+      "type": "qcm",
+      "question": "Comment définir une fonction en Bash ?",
+      "options": [
+        "function: nom() {}",
+        "def nom():",
+        "nom() { ... }",
+        "func nom() {}"
+      ],
+      "answer": 2,
+      "explanation": "En Bash, une fonction se déclare avec 'nom() { ... }'. Le mot-clé 'function' est optionnel."
+    },
+    {
+      "id": 10,
+      "type": "qcm",
+      "question": "Que fait 'exit 1' dans un script ?",
+      "options": [
+        "Passe à la prochaine iteration",
+        "Termine le script avec un code d'erreur",
+        "Affiche le message d'erreur",
+        "Redémarre le script"
+      ],
+      "answer": 1,
+      "explanation": "exit 1 termine le script en retournant le code 1, indiquant une erreur. Par convention, 0 = succès, 1+ = erreur."
+    }
+  ]
+}

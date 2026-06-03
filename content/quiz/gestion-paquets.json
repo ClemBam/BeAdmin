@@ -1,0 +1,115 @@
+{
+  "id": "gestion-paquets",
+  "title": "Quiz - Gestion des paquets",
+  "description": "Testez vos connaissances sur apt et la gestion des logiciels",
+  "category": "linux",
+  "difficulty": "débutant",
+  "relatedFiche": "paquetslinux",
+  "questions": [
+    {
+      "id": 1,
+      "type": "multiple-choice",
+      "question": "Quelle commande met à jour la liste des paquets disponibles ?",
+      "options": [
+        "apt upgrade",
+        "apt update",
+        "apt refresh",
+        "apt sync"
+      ],
+      "correct": 1,
+      "explanation": "`apt update` met à jour les **dépôts** (la liste des paquets disponibles). Elle ne met pas à jour les logiciels installés."
+    },
+    {
+      "id": 2,
+      "type": "multiple-choice",
+      "question": "Quelle commande installe un logiciel sous Debian/Ubuntu ?",
+      "options": [
+        "apt add nginx",
+        "apt install nginx",
+        "apt setup nginx",
+        "apt run nginx"
+      ],
+      "correct": 1,
+      "explanation": "`apt install [paquet]` installe un logiciel spécifique."
+    },
+    {
+      "id": 3,
+      "type": "true-false",
+      "question": "`apt update` met à jour les logiciels installés.",
+      "correct": false,
+      "explanation": "Faux ! `apt update` met à jour la **liste** des paquets. C'est `apt upgrade` qui met à jour les logiciels."
+    },
+    {
+      "id": 4,
+      "type": "multiple-choice",
+      "question": "Quelle est la différence entre `apt remove` et `apt purge` ?",
+      "options": [
+        "Aucune différence",
+        "`remove` supprime le logiciel, `purge` supprime aussi les fichiers de config",
+        "`purge` est plus rapide",
+        "`remove` supprime aussi les dépendances"
+      ],
+      "correct": 1,
+      "explanation": "`apt remove` supprime le logiciel mais garde les fichiers de configuration. `apt purge` supprime tout, y compris la configuration."
+    },
+    {
+      "id": 5,
+      "type": "multiple-choice",
+      "question": "Comment chercher un paquet sur le système ?",
+      "options": [
+        "apt find git",
+        "apt search git",
+        "apt locate git",
+        "apt grep git"
+      ],
+      "correct": 1,
+      "explanation": "`apt search [terme]` permet de chercher un paquet dans les dépôts."
+    },
+    {
+      "id": 6,
+      "type": "multiple-choice",
+      "question": "Quelle commande affiche les informations d'un paquet ?",
+      "options": [
+        "apt info nginx",
+        "apt show nginx",
+        "apt details nginx",
+        "apt describe nginx"
+      ],
+      "correct": 1,
+      "explanation": "`apt show [paquet]` affiche les détails d'un paquet (version, dépendances, etc.)."
+    },
+    {
+      "id": 7,
+      "type": "multiple-choice",
+      "question": "Comment supprimer les dépendances inutilisées ?",
+      "options": [
+        "apt clean",
+        "apt autoremove",
+        "apt remove-deps",
+        "apt purge-unused"
+      ],
+      "correct": 1,
+      "explanation": "`apt autoremove` supprime les paquets installés automatiquement mais qui ne sont plus nécessaires."
+    },
+    {
+      "id": 8,
+      "type": "multiple-choice",
+      "question": "Quelle commande liste les paquets installés avec dpkg ?",
+      "options": [
+        "dpkg -i",
+        "dpkg -l",
+        "dpkg -a",
+        "dpkg -s"
+      ],
+      "correct": 1,
+      "explanation": "`dpkg -l` affiche la liste de tous les paquets installés."
+    },
+    {
+      "id": 9,
+      "type": "true-false",
+      "question": "On peut installer plusieurs paquets en une seule commande apt install.",
+      "correct": true,
+      "explanation": "Exact ! `apt install nginx git curl` installe les trois paquets en une seule commande."
+    }
+  ]
+}

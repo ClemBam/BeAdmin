@@ -1,0 +1,129 @@
+{
+  "slug": "cron-planification",
+  "title": "Planification avec cron",
+  "description": "Teste tes connaissances sur la planification de tâches avec cron",
+  "category": "linux",
+  "difficulty": "intermédiaire",
+  "duration": 6,
+  "linkedFiche": "cron-planification",
+  "questions": [
+    {
+      "id": 1,
+      "type": "qcm",
+      "question": "Combien de champs compose une ligne crontab ?",
+      "options": [
+        "3",
+        "4",
+        "5",
+        "6"
+      ],
+      "answer": 2,
+      "explanation": "Une ligne crontab a 5 champs temporels (minute, heure, jour du mois, mois, jour de semaine) + la commande = 6 éléments au total, mais 5 champs de planification."
+    },
+    {
+      "id": 2,
+      "type": "qcm",
+      "question": "Que signifie * dans un champ crontab ?",
+      "options": [
+        "Jamais",
+        "Toutes les valeurs possibles",
+        "Une fois",
+        "Aléatoirement"
+      ],
+      "answer": 1,
+      "explanation": "* signifie 'toutes les valeurs'. Dans le champ minute, * = chaque minute. Dans le champ heure, * = chaque heure."
+    },
+    {
+      "id": 3,
+      "type": "qcm",
+      "question": "Quelle ligne cron exécute une tâche tous les jours à 2h30 du matin ?",
+      "options": [
+        "30 2 * * * commande",
+        "2 30 * * * commande",
+        "* * 2 30 * commande",
+        "30 * 2 * * commande"
+      ],
+      "answer": 0,
+      "explanation": "L'ordre est : minute(30) heure(2) jour mois jour_semaine. Donc '30 2 * * *' = chaque jour à 02h30."
+    },
+    {
+      "id": 4,
+      "type": "qcm",
+      "question": "Quelle commande permet d'éditer le crontab de l'utilisateur courant ?",
+      "options": [
+        "nano /etc/crontab",
+        "crontab -e",
+        "cron -edit",
+        "vi cron"
+      ],
+      "answer": 1,
+      "explanation": "'crontab -e' ouvre l'éditeur pour modifier le crontab de l'utilisateur courant. C'est la méthode recommandée."
+    },
+    {
+      "id": 5,
+      "type": "vrai_faux",
+      "question": "La notation */5 dans le champ minute signifie toutes les 5 minutes.",
+      "answer": true,
+      "explanation": "Exact ! */5 signifie 'toutes les 5 unités'. Donc */5 dans le champ minute = 0, 5, 10, 15... toutes les 5 minutes."
+    },
+    {
+      "id": 6,
+      "type": "qcm",
+      "question": "Où sont stockés les crontabs système sur Debian/Ubuntu ?",
+      "options": [
+        "/home/cron",
+        "/etc/crontab",
+        "/var/cron",
+        "/usr/cron"
+      ],
+      "answer": 1,
+      "explanation": "/etc/crontab est le fichier crontab système. Les crontabs utilisateurs sont dans /var/spool/cron/crontabs/."
+    },
+    {
+      "id": 7,
+      "type": "qcm",
+      "question": "Que fait '@reboot' dans un crontab ?",
+      "options": [
+        "Redémarre le serveur",
+        "Exécute la commande au démarrage du système",
+        "Exécute la commande chaque heure",
+        "Redémarre cron"
+      ],
+      "answer": 1,
+      "explanation": "@reboot est un raccourci cron qui exécute la commande une fois au démarrage du système. Pratique pour lancer des services personnalisés."
+    },
+    {
+      "id": 8,
+      "type": "qcm",
+      "question": "Comment rediriger les erreurs d'un cron vers un fichier log ?",
+      "options": [
+        "commande > /log 2>&1",
+        "commande --log=/log",
+        "commande | log",
+        "log commande"
+      ],
+      "answer": 0,
+      "explanation": "> /log redirige la sortie standard, 2>&1 redirige aussi les erreurs vers le même fichier. Essentiel pour déboguer les crons."
+    },
+    {
+      "id": 9,
+      "type": "vrai_faux",
+      "question": "crontab -l liste les tâches cron de l'utilisateur courant.",
+      "answer": true,
+      "explanation": "Exact ! crontab -l (list) affiche le crontab actuel. crontab -e pour éditer, crontab -r pour supprimer."
+    },
+    {
+      "id": 10,
+      "type": "qcm",
+      "question": "Quelle ligne exécute un script chaque lundi à minuit ?",
+      "options": [
+        "0 0 * * 1 /script.sh",
+        "0 0 1 * * /script.sh",
+        "* * * * 1 /script.sh",
+        "0 0 * * MON /script.sh"
+      ],
+      "answer": 0,
+      "explanation": "Le 5ème champ est le jour de la semaine : 0=dimanche, 1=lundi... Donc '0 0 * * 1' = minuit(0 min, 0h) chaque lundi(1)."
+    }
+  ]
+}

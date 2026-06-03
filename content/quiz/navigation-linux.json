@@ -1,0 +1,98 @@
+{
+  "slug": "navigation-linux",
+  "title": "Navigation Linux",
+  "description": "Teste tes connaissances sur la navigation dans l'arborescence Linux",
+  "category": "linux",
+  "difficulty": "débutant",
+  "duration": 5,
+  "questions": [
+    {
+      "id": 1,
+      "type": "qcm",
+      "question": "Quelle commande affiche le répertoire courant ?",
+      "options": ["ls", "cd", "pwd", "dir"],
+      "answer": 2,
+      "explanation": "'pwd' signifie 'Print Working Directory'. Elle affiche le chemin complet du répertoire où tu te trouves."
+    },
+    {
+      "id": 2,
+      "type": "qcm",
+      "question": "Quelle commande permet de lister les fichiers cachés ?",
+      "options": ["ls -l", "ls -a", "ls -h", "ls -r"],
+      "answer": 1,
+      "explanation": "'ls -a' affiche tous les fichiers, y compris les fichiers cachés (ceux qui commencent par un point)."
+    },
+    {
+      "id": 3,
+      "type": "qcm",
+      "question": "Quel répertoire contient les fichiers de configuration système ?",
+      "options": ["/home", "/tmp", "/etc", "/usr"],
+      "answer": 2,
+      "explanation": "'/etc' contient tous les fichiers de configuration du système et des applications."
+    },
+    {
+      "id": 4,
+      "type": "qcm",
+      "question": "Quelle commande permet de revenir au dossier personnel ?",
+      "options": ["cd /", "cd ..", "cd -", "cd ~"],
+      "answer": 3,
+      "explanation": "'cd ~' ramène toujours dans ton dossier personnel (/home/tonnom). Le ~ est un raccourci pour le home."
+    },
+    {
+      "id": 5,
+      "type": "qcm",
+      "question": "Que fait la commande 'cd ..' ?",
+      "options": [
+        "Va dans le dossier racine",
+        "Remonte d'un niveau dans l'arborescence",
+        "Retourne au dossier précédent",
+        "Affiche le dossier courant"
+      ],
+      "answer": 1,
+      "explanation": "'cd ..' remonte d'un niveau. Par exemple depuis /home/sio/Documents tu arrives à /home/sio."
+    },
+    {
+      "id": 6,
+      "type": "qcm",
+      "question": "Quelle commande affiche une liste détaillée avec permissions et taille ?",
+      "options": ["ls", "ls -a", "ls -la", "ls -h"],
+      "answer": 2,
+      "explanation": "'ls -la' combine -l (format long avec permissions, taille, date) et -a (fichiers cachés)."
+    },
+    {
+      "id": 7,
+      "type": "qcm",
+      "question": "Que contient le répertoire /tmp ?",
+      "options": [
+        "Les programmes installés",
+        "Les logs système",
+        "Les fichiers temporaires",
+        "Les dossiers utilisateurs"
+      ],
+      "answer": 2,
+      "explanation": "'/tmp' stocke les fichiers temporaires. Son contenu est généralement effacé au redémarrage."
+    },
+    {
+      "id": 8,
+      "type": "vrai_faux",
+      "question": "La commande 'cd -' permet de retourner au dossier précédent.",
+      "answer": true,
+      "explanation": "Exact ! 'cd -' bascule entre le dossier courant et le dernier dossier visité. Très pratique."
+    },
+    {
+      "id": 9,
+      "type": "vrai_faux",
+      "question": "Le répertoire /home contient les fichiers de configuration système.",
+      "answer": false,
+      "explanation": "Faux. /home contient les dossiers personnels des utilisateurs. La configuration système est dans /etc."
+    },
+    {
+      "id": 10,
+      "type": "qcm",
+      "question": "Quel est le répertoire racine sous Linux ?",
+      "options": ["C:\\", "/home", "/root", "/"],
+      "answer": 3,
+      "explanation": "Sous Linux, tout part de '/' appelé la racine. C'est le sommet de toute l'arborescence."
+    }
+  ]
+}

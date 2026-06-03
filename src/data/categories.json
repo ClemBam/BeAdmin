@@ -1,0 +1,64 @@
+[
+  {
+    "id": "linux",
+    "name": "Linux",
+    "icon": "Terminal",
+    "color": "orange",
+    "subcategories": [
+      { "id": "commandes-base", "name": "Commandes de base" },
+      { "id": "gestion-fichiers", "name": "Gestion des fichiers" },
+      { "id": "processus", "name": "Processus" },
+      { "id": "permissions", "name": "Permissions" },
+      { "id": "shell-scripting", "name": "Shell & Scripting" }
+    ]
+  },
+  {
+    "id": "reseau",
+    "name": "Réseau",
+    "icon": "Network",
+    "color": "blue",
+    "subcategories": [
+      { "id": "dhcp", "name": "DHCP" },
+      { "id": "dns", "name": "DNS" },
+      { "id": "ssh", "name": "SSH" },
+      { "id": "vpn", "name": "VPN" },
+      { "id": "firewall", "name": "Firewall" },
+      { "id": "vlan", "name": "VLAN" }
+    ]
+  },
+  {
+    "id": "securite",
+    "name": "Sécurité",
+    "icon": "Shield",
+    "color": "red",
+    "subcategories": [
+      { "id": "cryptographie", "name": "Cryptographie" },
+      { "id": "pentest", "name": "Pentest" },
+      { "id": "hardening", "name": "Hardening" },
+      { "id": "logs", "name": "Logs & Audit" }
+    ]
+  },
+  {
+    "id": "virtualisation",
+    "name": "Virtualisation",
+    "icon": "Server",
+    "color": "purple",
+    "subcategories": [
+      { "id": "docker", "name": "Docker" },
+      { "id": "proxmox", "name": "Proxmox" },
+      { "id": "kubernetes", "name": "Kubernetes" },
+      { "id": "vmware", "name": "VMware" }
+    ]
+  },
+  {
+    "id": "scripting",
+    "name": "Scripting",
+    "icon": "Code",
+    "color": "green",
+    "subcategories": [
+      { "id": "bash", "name": "Bash" },
+      { "id": "python", "name": "Python" },
+      { "id": "powershell", "name": "PowerShell" }
+    ]
+  }
+]

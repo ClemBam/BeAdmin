@@ -1,0 +1,49 @@
+[
+  {
+    "slug": "linux",
+    "name": "Linux",
+    "icon": "🐧",
+    "color": "#FCC624"
+  },
+  {
+    "slug": "sécurité",
+    "name": "Sécurité",
+    "icon": "🔒",
+    "color": "#EF4444"
+  },
+  {
+    "slug": "virtualisation",
+    "name": "Virtualisation",
+    "icon": "💻",
+    "color": "#A855F7"
+  },
+  {
+    "slug": "scripting",
+    "name": "gsefsefsefs",
+    "icon": "⚡",
+    "color": "#22C55E"
+  },
+  {
+    "slug": "windows",
+    "name": "Windows",
+    "icon": "🪟",
+    "color": "#06B6D4"
+  },
+  {
+    "slug": "autre",
+    "name": "Autre",
+    "icon": "📁",
+    "color": "#9CA3AF"
+  },
+  {
+    "slug": "ssh",
+    "name": "SSH",
+    "icon": "🏁",
+    "color": "#EC4899"
+  },
+  {
+    "slug": "test",
+    "name": "Test",
+    "icon": "🏳️"
+  }
+]
